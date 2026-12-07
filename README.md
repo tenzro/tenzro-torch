@@ -1,6 +1,6 @@
 # tenzro-torch
 
-PyTorch helpers for [Tenzro](https://www.tenzro.com). Small on purpose; each piece says what has actually been tested.
+PyTorch helpers for [Tenzro](https://www.tenzro.com), version 0.2.4. Small on purpose; each piece says what has actually been tested.
 
 ```bash
 pip install "git+https://github.com/tenzro/tenzro-torch[onnx]"
@@ -12,11 +12,11 @@ pip install "git+https://github.com/tenzro/tenzro-torch[onnx]"
 
 ```python
 from tenzro_torch import RemoteEmbedding
-emb = RemoteEmbedding("http://127.0.0.1:8545/v1", "<embedding model id>")
+emb = RemoteEmbedding("https://rpc.tenzro.xyz/v1", "<embedding model id>", api_key="<key>")
 vectors = emb(["hello", "world"])   # torch.float32, shape (2, dim)
 ```
 
-**Status: mechanics tested, not a successful round trip.** Unit tests run against a local stub that speaks the OpenAI wire shape. Against the live dev node (chain 13380) the routes answered HTTP 404 `model_not_served`, because that node had no model loaded, and `TenzroApiError` surfaced that correctly. A real completion or embedding from a Tenzro node has **not** been observed. The node's payment gate (HTTP 402) is not handled.
+**Status:** unit tests run against a local stub that speaks the OpenAI wire shape. The live network serves `/v1/embeddings` and `/v1/chat/completions` at `https://rpc.tenzro.xyz/v1` and answers HTTP 401 without credentials, so pass `api_key=` with a key your node or provider issues; a request with no key reaches the route and is refused with the typed `RemoteError`.
 
 ## `export_onnx`
 
